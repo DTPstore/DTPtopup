@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>DTPstore — Top Up Game & E-Wallet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#22d3ee;
+  --accent:#22c55e;
+  --dark:#020617;
+  --glass:rgba(15,23,42,.78);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',system-ui;
+  background:
+    radial-gradient(circle at top,#38bdf8 0%,transparent 40%),
+    linear-gradient(180deg,#020617,#020617);
+  color:#fff;
+  min-height:100vh;
+}
+
+/* ================= HEADER ================= */
+header{
+  padding:40px 20px;
+  text-align:center;
+  animation:fadeDown 1s ease;
+}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-20px)} 
+  to{opacity:1;transform:translateY(0)}
+}
+
+.logo{
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span{
+  color:var(--primary);
+  text-shadow:0 0 20px var(--primary);
+}
+
+header p{
+  margin-top:10px;
+  font-size:14px;
+  opacity:.85;
+}
+
+.badge{
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  background:linear-gradient(135deg,var(--accent),#4ade80);
+  color:#020617;
+  animation:float 2.5s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+/* ================= CARD ================= */
+.container{
+  max-width:440px;
+  margin:auto;
+  padding:0 15px;
+}
+
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border-radius:26px;
+  padding:28px;
+  margin-bottom:30px;
+  border:1px solid rgba(255,255,255,.1);
+  transition:.45s cubic-bezier(.2,.8,.2,1);
+  animation:fadeUp .9s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.015);
+  box-shadow:0 25px 60px rgba(34,211,238,.18);
+}
+
+h2{margin:0 0 16px;font-size:20px}
+
+/* ================= FORM ================= */
+.field{margin-top:14px}
+
+label{font-size:13px;opacity:.85}
+
+select,input{
+  width:100%;
+  margin-top:8px;
+  padding:15px;
+  border-radius:16px;
+  background:#020617;
+  border:1px solid #1e293b;
+  color:white;
+  font-size:15px;
+  transition:.35s ease;
+}
+
+select:focus,input:focus{
+  border-color:var(--primary);
+  outline:none;
+  transform:scale(1.04);
+  box-shadow:0 0 25px rgba(34,211,238,.4);
+}
+
+/* ================= PRICE ================= */
+.price{
+  margin-top:20px;
+  padding:18px;
+  border-radius:16px;
+  background:#020617;
+  text-align:center;
+  font-size:20px;
+  font-weight:800;
+  color:var(--accent);
+  animation:pulse 1.6s infinite alternate;
+}
+
+@keyframes pulse{
+  from{box-shadow:0 0 0 rgba(34,197,94,0)}
+  to{box-shadow:0 0 30px rgba(34,197,94,.55)}
+}
+
+/* ================= SUMMARY ================= */
+.summary{
+  margin-top:18px;
+  padding:16px;
+  border-radius:16px;
+  background:#020617;
+  font-size:14px;
+  line-height:1.6;
+  border:1px dashed var(--primary);
+  transition:.3s;
+}
+
+/* ================= BUTTON ================= */
+button{
+  width:100%;
+  margin-top:22px;
+  padding:18px;
+  border:none;
+  border-radius:20px;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  color:#020617;
+  background:linear-gradient(135deg,var(--accent),#4ade80);
+  position:relative;
+  overflow:hidden;
+}
+
+button::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:0;
+  height:0;
+  background:rgba(255,255,255,.4);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+
+button:active::after{
+  width:320px;
+  height:320px;
+  transition:.6s;
+}
+
+/* ================= EFFECTS ================= */
+.success{
+  animation:success .6s ease;
+  box-shadow:0 0 45px rgba(34,197,94,.6)!important;
+}
+
+@keyframes success{
+  0%{transform:scale(.9)}
+  50%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+
+.shake{
+  animation:shake .3s;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+.loader{
+  display:none;
+  text-align:center;
+  margin-top:18px;
+  font-size:13px;
+  opacity:.8;
+  animation:blink 1.2s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:.3}
+}
+
+footer{
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+  padding:30px 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- === HTML ASLI KAMU (TIDAK DIUBAH) === -->
+<header>
+  <div class="logo">⚡ <span>DTP</span>store</div>
+  <p>Top Up Game & E-Wallet • Cepat • Aman • Terpercaya</p>
+  <div class="badge">AUTO PROCESS • 24 JAM</div>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>🛒 Top Up</h2>
+
+<div class="field">
+<label>Produk</label>
+<select id="product" onchange="loadNominal();updateInput();updateSummary();">
+  <option value="">Pilih Game / E-Wallet</option>
+  <option value="ml">Mobile Legends</option>
+  <option value="ff">Free Fire</option>
+  <option value="roblox">Roblox</option>
+  <option value="genshin">Genshin Impact</option>
+  <option value="pubg">PUBG Mobile</option>
+  <option value="dana">DANA</option>
+  <option value="ovo">OVO</option>
+  <option value="gopay">GoPay</option>
+  <option value="shopee">ShopeePay</option>
+</select>
+</div>
+
+<div class="field">
+<label id="userLabel">ID Game / Username</label>
+<input id="userid" oninput="updateSummary()" placeholder="Masukkan ID">
+</div>
+
+<div class="field">
+<label>Nominal</label>
+<select id="nominal" onchange="showPrice();updateSummary()">
+  <option value="">Pilih Nominal</option>
+</select>
+</div>
+
+<div class="price" id="priceDisplay">Harga: -</div>
+
+<div class="summary" id="summary">
+<b>Ringkasan</b><br>
+Produk: -<br>
+ID / No: -<br>
+Nominal: -
+</div>
+
+<button onclick="orderNow()">PROSES SEKARANG</button>
+<div class="loader" id="loader">⏳ Menghubungkan ke WhatsApp…</div>
+</div>
+
+<div class="card">
+<h2>ℹ️ Tentang Kami</h2>
+DTPstore menyediakan layanan top up termurah dengan proses kilat.
+</div>
+
+<div class="card">
+<h2>📞 Kontak</h2>
+WhatsApp: 0822-5765-6822
+</div>
+</div>
+
+<footer>© 2025 DTPstore — Power Up Your Game</footer>
+
+<script>
+/* === SCRIPT ASLI + ENHANCEMENT TANPA DIKURANGI === */
+
+const ewallets=["dana","ovo","gopay","shopee"];
+const data={
+ml:{"5 Diamonds":1500,"12 Diamonds":3500,"28 Diamonds":8000,"86 Diamonds":21000,"172 Diamonds":43000},
+ff:{"5 Diamonds":1200,"10 Diamonds":2200,"12 Diamonds":2500,"15 Diamonds":3000,"20 Diamonds":4000,"25 Diamonds":5000,"30 Diamonds":5800,"40 Diamonds":7500,"50 Diamonds":8500,"75 Diamonds":11000,"100 Diamonds":14500},
+roblox:{"80 Robux":15000},
+genshin:{"60 Genesis Crystals":15000},
+pubg:{"60 UC":15000},
+dana:{"10.000":11500,"20.000":21500},
+ovo:{"10.000":12000,"20.000":22000},
+gopay:{"10.000":12000,"20.000":22000},
+shopee:{"10.000":12000,"20.000":22000}
+};
+
+const productNames={ml:"Mobile Legends",ff:"Free Fire",roblox:"Roblox",genshin:"Genshin Impact",pubg:"PUBG Mobile",dana:"DANA",ovo:"OVO",gopay:"GoPay",shopee:"ShopeePay"};
+
+const product=document.getElementById("product");
+const nominal=document.getElementById("nominal");
+const userid=document.getElementById("userid");
+const userLabel=document.getElementById("userLabel");
+const priceDisplay=document.getElementById("priceDisplay");
+const summary=document.getElementById("summary");
+const loader=document.getElementById("loader");
+const card=document.querySelector(".card");
+
+function updateInput(){
+  if(ewallets.includes(product.value)){
+    userLabel.innerText="No E-Wallet";
+    userid.type="tel";
+    userid.placeholder="Contoh: 08123456789";
+  }else{
+    userLabel.innerText="ID Game / Username";
+    userid.type="text";
+    userid.placeholder="Masukkan ID (Server)";
+  }
+  userid.value="";
+}
+
+function loadNominal(){
+  nominal.innerHTML='<option value="">Pilih Nominal</option>';
+  if(data[product.value]){
+    for(let x in data[product.value]){
+      let opt=document.createElement("option");
+      opt.value=x;
+      opt.innerHTML=x;
+      nominal.appendChild(opt);
+    }
+  }
+  priceDisplay.innerText="Harga: -";
+  card.classList.add("success");
+  setTimeout(()=>card.classList.remove("success"),500);
+}
+
+function showPrice(){
+  if(product.value && nominal.value){
+    const h=data[product.value][nominal.value];
+    priceDisplay.innerText="Harga: Rp "+h.toLocaleString("id-ID");
+    priceDisplay.classList.add("success");
+    setTimeout(()=>priceDisplay.classList.remove("success"),500);
+  }
+}
+
+function updateSummary(){
+  summary.innerHTML=`<b>Ringkasan</b><br>
+  Produk: ${productNames[product.value]||"-"}<br>
+  ID / No: ${userid.value||"-"}<br>
+  Nominal: ${nominal.value||"-"}`;
+}
+
+function orderNow(){
+  if(!product.value||!nominal.value||!userid.value){
+    card.classList.add("shake");
+    setTimeout(()=>card.classList.remove("shake"),300);
+    alert("Harap lengkapi Produk, ID, dan Nominal!");
+    return;
+  }
+
+  loader.style.display="block";
+  card.classList.add("success");
+
+  setTimeout(()=>{
+    const msg=`Halo DTPstore, saya mau order:
+Produk: ${productNames[product.value]}
+ID/No: ${userid.value}
+Nominal: ${nominal.value}
+${priceDisplay.innerText}`;
+    window.open("https://wa.me/6282257656822?text="+encodeURIComponent(msg),"_blank");
+    loader.style.display="none";
+  },900);
+}
+</script>
+<!-- ================= FINAL GOD MODE ADDON ================= -->
+
+<!-- 🎬 CINEMATIC OPENING -->
+<div id="cinematic">
+  <div class="cin-logo">⚡ DTPstore</div>
+  <div class="cin-sub">Auto Process • Fast • Trusted</div>
+</div>
+
+<style>
+#cinematic{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#38bdf8,#020617 70%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  animation:cinOut 2.8s forwards;
+}
+
+.cin-logo{
+  font-size:44px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 0 30px #22d3ee;
+  animation:cinZoom 1.4s ease;
+}
+
+.cin-sub{
+  margin-top:12px;
+  font-size:14px;
+  opacity:.85;
+  animation:fadeUp .9s ease .4s both;
+}
+
+@keyframes cinZoom{
+  from{transform:scale(.6);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+@keyframes cinOut{
+  0%,70%{opacity:1}
+  100%{opacity:0;pointer-events:none}
+}
+</style>
+
+<!-- 🔊 SOUND FX -->
+<audio id="clickSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-modern-click-box-check-1120.mp3">
+</audio>
+
+<audio id="successSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3">
+</audio>
+
+<!-- 🎉 CONFETTI -->
+<script>
+function confettiBurst(){
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.style.position="fixed";
+    c.style.width="6px";
+    c.style.height="6px";
+    c.style.background=Math.random()>0.5?"#22d3ee":"#22c55e";
+    c.style.left="50%";
+    c.style.top="50%";
+    c.style.borderRadius="50%";
+    c.style.zIndex=9999;
+    document.body.appendChild(c);
+
+    const x=(Math.random()-0.5)*300;
+    const y=(Math.random()-0.5)*300;
+
+    c.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${x}px,${y}px)`,opacity:0}
+    ],{duration:900,easing:"ease-out"});
+
+    setTimeout(()=>c.remove(),900);
+  }
+}
+</script>
+
+<!-- 🧠 AUTO TRUST + BUTTON ENHANCE -->
+<script>
+document.querySelectorAll("button, select, input").forEach(el=>{
+  el.addEventListener("click",()=>{
+    document.getElementById("clickSound").play().catch(()=>{});
+  });
+});
+
+const oldOrder=orderNow;
+orderNow=function(){
+  oldOrder();
+  document.getElementById("successSound").play().catch(()=>{});
+  confettiBurst();
+};
+</script>
+<!-- ================= UX DEWA: ANIMASI PEMILIHAN ================= -->
+
+<style>
+/* === SELECT TRANSFORM === */
+select{
+  cursor:pointer;
+  background-image:
+    linear-gradient(135deg,rgba(34,211,238,.25),transparent 60%);
+}
+
+select option{
+  background:#020617;
+  color:#fff;
+}
+
+/* === ACTIVE SELECTION GLOW === */
+.select-activated{
+  animation:selectPulse .55s ease;
+  box-shadow:0 0 30px rgba(34,211,238,.6)!important;
+}
+
+@keyframes selectPulse{
+  0%{transform:scale(.96)}
+  60%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+
+/* === NOMINAL LIST POP EFFECT === */
+.nominal-pop option{
+  animation:popIn .35s ease both;
+}
+
+@keyframes popIn{
+  from{opacity:0;transform:translateX(-8px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* === HOVER FEEL PREMIUM === */
+select:hover{
+  box-shadow:0 0 22px rgba(34,211,238,.35);
+}
+
+/* === SUMMARY HIGHLIGHT === */
+.summary.highlight{
+  animation:summaryFlash .6s ease;
+}
+
+@keyframes summaryFlash{
+  0%{box-shadow:0 0 0 rgba(34,211,238,0)}
+  50%{box-shadow:0 0 30px rgba(34,211,238,.6)}
+  100%{box-shadow:0 0 0 rgba(34,211,238,0)}
+}
+</style>
+
+<script>
+/* === SELECT INTERACTION ENGINE (PURE ADDON) === */
+
+// Produk dipilih → efek aktif
+product.addEventListener("change",()=>{
+  product.classList.add("select-activated");
+  setTimeout(()=>product.classList.remove("select-activated"),500);
+});
+
+// Nominal dipilih → efek aktif + highlight summary
+nominal.addEventListener("change",()=>{
+  nominal.classList.add("select-activated");
+  summary.classList.add("highlight");
+  setTimeout(()=>{
+    nominal.classList.remove("select-activated");
+    summary.classList.remove("highlight");
+  },500);
+});
+
+// Saat nominal di-load → animasi pop satu-satu
+const oldLoadNominal = loadNominal;
+loadNominal = function(){
+  oldLoadNominal();
+  nominal.classList.add("nominal-pop");
+  setTimeout(()=>nominal.classList.remove("nominal-pop"),600);
+};
+
+// Input ID diketik → summary hidup
+userid.addEventListener("input",()=>{
+  summary.classList.add("highlight");
+  setTimeout(()=>summary.classList.remove("highlight"),350);
+});
+</script>
+<script>
+/* ========== ADD GAME REQUEST USER (SAFE EXTENSION) ========== */
+
+// 1️⃣ Inject game ke dropdown TANPA ubah HTML lama
+const injectedGames = {
+  codm: "Call of Duty Mobile",
+  valorant: "Valorant",
+  bloodstrike: "Blood Strike",
+  coc: "Clash of Clans",
+  cr: "Clash Royale",
+  mcgg: "Magic Chess: Go Go"
+};
+
+Object.entries(injectedGames).forEach(([key, name]) => {
+  if (!productNames[key]) {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = name;
+    product.appendChild(opt);
+  }
+});
+
+// 2️⃣ Inject data nominal + harga (sudah dimark-up)
+Object.assign(data, {
+  codm: {
+    "53 CP": 16000,
+    "106 CP": 31000,
+    "264 CP": 76000
+  },
+  valorant: {
+    "125 VP": 16000,
+    "420 VP": 52000,
+    "700 VP": 86000
+  },
+  bloodstrike: {
+    "100 Gold": 15000,
+    "500 Gold": 72000
+  },
+  coc: {
+    "80 Gems": 17000,
+    "500 Gems": 76000
+  },
+  cr: {
+    "80 Gems": 17000,
+    "500 Gems": 76000
+  },
+  mcgg: {
+    "50 Diamonds": 16000,
+    "150 Diamonds": 45000,
+    "300 Diamonds": 85000
+  }
+});
+
+// 3️⃣ Inject nama produk ke sistem ringkasan
+Object.assign(productNames, injectedGames);
+
+</script>
+
+
+</body>
+</html>
